@@ -1,0 +1,1000 @@
+{
+ "meta": {
+  "title": "Data Flow Atlas",
+  "org": "Harbourview Family Health",
+  "preparedBy": "Privacy Office",
+  "revision": 1,
+  "updated": "2026-11-20",
+  "note": "Sample register. Every organisation, vendor and figure in it is fictional.",
+  "controllerName": "Harbourview Family Health",
+  "controllerContact": "Privacy Office, 100 Harbour Road, privacy@harbourview.example",
+  "dpoName": "Privacy Officer",
+  "dpoContact": "dpo@harbourview.example",
+  "euRepresentative": ""
+ },
+ "subjects": [
+  "Patients",
+  "Guarantors",
+  "Employees",
+  "Job applicants",
+  "Website visitors"
+ ],
+ "jurisdictions": [
+  {
+   "id": "US",
+   "name": "United States",
+   "restricted": false,
+   "adequate": [],
+   "regime": "HIPAA, state privacy laws"
+  },
+  {
+   "id": "EU",
+   "name": "European Union",
+   "restricted": true,
+   "adequate": [
+    "UK"
+   ],
+   "regime": "GDPR"
+  },
+  {
+   "id": "UK",
+   "name": "United Kingdom",
+   "restricted": true,
+   "adequate": [
+    "EU"
+   ],
+   "regime": "UK GDPR"
+  },
+  {
+   "id": "IN",
+   "name": "India",
+   "restricted": false,
+   "adequate": [],
+   "regime": "DPDP Act"
+  },
+  {
+   "id": "PH",
+   "name": "Philippines",
+   "restricted": false,
+   "adequate": [],
+   "regime": "Data Privacy Act"
+  }
+ ],
+ "categories": [
+  {
+   "id": "DC-01",
+   "name": "Patient demographics",
+   "class": "Health (PHI)",
+   "subjects": [
+    "Patients"
+   ],
+   "retentionMonths": 120,
+   "regimes": "HIPAA",
+   "description": "Name, date of birth, address, phone, MRN."
+  },
+  {
+   "id": "DC-02",
+   "name": "Clinical records",
+   "class": "Health (PHI)",
+   "subjects": [
+    "Patients"
+   ],
+   "retentionMonths": 120,
+   "regimes": "HIPAA; GDPR for EU second opinions",
+   "description": "Encounters, diagnoses, results, notes."
+  },
+  {
+   "id": "DC-03",
+   "name": "Insurance and claims",
+   "class": "Health (PHI)",
+   "subjects": [
+    "Patients",
+    "Guarantors"
+   ],
+   "retentionMonths": 84,
+   "regimes": "HIPAA",
+   "description": "Member IDs, claims, remittances."
+  },
+  {
+   "id": "DC-04",
+   "name": "Payment card data",
+   "class": "Payment card (PCI)",
+   "subjects": [
+    "Patients",
+    "Guarantors"
+   ],
+   "retentionMonths": 13,
+   "regimes": "PCI DSS",
+   "description": "PAN and expiry captured at the front desk and online."
+  },
+  {
+   "id": "DC-05",
+   "name": "Employee HR records",
+   "class": "Sensitive personal",
+   "subjects": [
+    "Employees"
+   ],
+   "retentionMonths": 84,
+   "regimes": "Employment law"
+  },
+  {
+   "id": "DC-06",
+   "name": "Payroll and bank details",
+   "class": "Financial account",
+   "subjects": [
+    "Employees"
+   ],
+   "retentionMonths": 84,
+   "regimes": "Tax law"
+  },
+  {
+   "id": "DC-07",
+   "name": "Applicant CVs",
+   "class": "Personal",
+   "subjects": [
+    "Job applicants"
+   ],
+   "retentionMonths": 12,
+   "regimes": "GDPR for EU applicants"
+  },
+  {
+   "id": "DC-08",
+   "name": "Website analytics",
+   "class": "Pseudonymised",
+   "subjects": [
+    "Website visitors"
+   ],
+   "retentionMonths": 26
+  },
+  {
+   "id": "DC-09",
+   "name": "Staff account credentials",
+   "class": "Credentials and secrets",
+   "subjects": [
+    "Employees"
+   ]
+  },
+  {
+   "id": "DC-10",
+   "name": "Appointment contact details",
+   "class": "Contact details",
+   "subjects": [
+    "Patients"
+   ],
+   "retentionMonths": 24
+  },
+  {
+   "id": "DC-11",
+   "name": "Aggregate quality metrics",
+   "class": "Internal",
+   "subjects": []
+  },
+  {
+   "id": "DC-12",
+   "name": "Background check results",
+   "class": "Sensitive personal",
+   "subjects": [
+    "Job applicants"
+   ],
+   "retentionMonths": 6
+  }
+ ],
+ "activities": [
+  {
+   "id": "PA-01",
+   "name": "Patient care and records",
+   "role": "Controller",
+   "purpose": "Deliver and document care",
+   "lawfulBasis": "Treatment, payment, operations",
+   "owner": "Medical Director",
+   "dpia": "Done",
+   "dpiaDate": "2025-11-01",
+   "securityMeasures": "Role-based access in the EHR; MFA for all staff; audit logging reviewed monthly; encryption in transit and at rest."
+  },
+  {
+   "id": "PA-02",
+   "name": "Billing and claims",
+   "role": "Controller",
+   "purpose": "Bill patients and payers for care",
+   "lawfulBasis": "Treatment, payment, operations",
+   "owner": "Revenue Cycle Manager",
+   "dpia": "Needed"
+  },
+  {
+   "id": "PA-03",
+   "name": "Card payments",
+   "role": "Controller",
+   "purpose": "Take and reconcile card payments",
+   "lawfulBasis": "Contract",
+   "owner": "Finance Director",
+   "dpia": "Not needed",
+   "securityMeasures": "Card data held only by the payment gateway (PCI DSS Level 1); tokenised references in the practice system."
+  },
+  {
+   "id": "PA-04",
+   "name": "Payroll and HR",
+   "role": "Controller",
+   "purpose": "Employ, pay and manage staff",
+   "lawfulBasis": "Legal obligation",
+   "owner": "HR Director",
+   "dpia": "Done",
+   "dpiaDate": "2024-03-12",
+   "securityMeasures": "HR system access limited to HR; payroll uploads over the vendor portal with MFA."
+  },
+  {
+   "id": "PA-05",
+   "name": "Recruitment",
+   "role": "Controller",
+   "purpose": "Recruit and screen candidates",
+   "lawfulBasis": "Legitimate interests",
+   "owner": "HR Director"
+  },
+  {
+   "id": "PA-06",
+   "name": "Website analytics",
+   "role": "Controller",
+   "purpose": "Measure use of the public website",
+   "lawfulBasis": "Consent",
+   "owner": "Marketing Lead",
+   "dpia": "Not needed",
+   "securityMeasures": "Analytics collected only after consent; IP addresses truncated."
+  },
+  {
+   "id": "PA-07",
+   "name": "Appointment reminders",
+   "role": "Controller",
+   "purpose": "Remind patients of appointments",
+   "lawfulBasis": "Treatment, payment, operations",
+   "owner": "Practice Manager",
+   "dpia": "Not needed",
+   "securityMeasures": "Messages carry first name and appointment time only."
+  },
+  {
+   "id": "PA-08",
+   "name": "Backup and recovery",
+   "role": "Controller",
+   "purpose": "Restore systems and records after loss",
+   "lawfulBasis": "Legal obligation",
+   "owner": "IT Manager",
+   "dpia": "Not needed",
+   "securityMeasures": "Encrypted backups, immutable for 30 days; restore tested quarterly."
+  },
+  {
+   "id": "PA-09",
+   "name": "EU second opinions",
+   "role": "Controller",
+   "purpose": "Provide second opinions to EU patients",
+   "lawfulBasis": "Consent",
+   "owner": "",
+   "dpia": "Needed"
+  }
+ ],
+ "vendors": [
+  {
+   "id": "VN-01",
+   "name": "Meridian Health Cloud",
+   "type": "Processor",
+   "jurisdiction": "US",
+   "owner": "Medical Director",
+   "contact": "Account team",
+   "dpa": "Signed",
+   "dpaDate": "2023-03-01",
+   "baa": "Signed",
+   "certifications": "HITRUST r2; SOC 2 Type 2",
+   "lastAssessed": "2026-05-10",
+   "riskRating": "Medium",
+   "breachNoticeHours": 72,
+   "subprocessorNotice": true
+  },
+  {
+   "id": "VN-02",
+   "name": "Clearpath Claims",
+   "type": "Processor",
+   "jurisdiction": "US",
+   "owner": "Revenue Cycle Manager",
+   "dpa": "Signed",
+   "dpaDate": "2021-06-01",
+   "baa": "Signed",
+   "certifications": "SOC 2 Type 2",
+   "lastAssessed": "2024-08-01",
+   "riskRating": "High",
+   "breachNoticeHours": 120,
+   "subprocessorNotice": false
+  },
+  {
+   "id": "VN-03",
+   "name": "Tallyline Payments",
+   "type": "Processor",
+   "jurisdiction": "US",
+   "owner": "Finance Director",
+   "dpa": "Signed",
+   "dpaDate": "2025-01-15",
+   "baa": "Not required",
+   "certifications": "PCI DSS Level 1 service provider; SOC 2 Type 2",
+   "lastAssessed": "2026-02-01",
+   "riskRating": "Low",
+   "breachNoticeHours": 48,
+   "subprocessorNotice": true
+  },
+  {
+   "id": "VN-04",
+   "name": "Ledgerwell Payroll",
+   "type": "Processor",
+   "jurisdiction": "US",
+   "owner": "HR Director",
+   "dpa": "Signed",
+   "dpaDate": "2024-04-01",
+   "baa": "Not required",
+   "certifications": "SOC 1 Type 2",
+   "riskRating": "Medium",
+   "breachNoticeHours": 72,
+   "subprocessorNotice": true
+  },
+  {
+   "id": "VN-05",
+   "name": "Hirebridge",
+   "type": "Processor",
+   "jurisdiction": "EU",
+   "owner": "HR Director",
+   "dpa": "Signed",
+   "dpaDate": "2025-09-01",
+   "baa": "Not required",
+   "certifications": "ISO 27001",
+   "lastAssessed": "2025-10-01",
+   "riskRating": "Low",
+   "breachNoticeHours": 48,
+   "subprocessorNotice": true
+  },
+  {
+   "id": "VN-06",
+   "name": "Brightline Coding",
+   "type": "Sub-processor",
+   "jurisdiction": "IN",
+   "owner": "Revenue Cycle Manager",
+   "dpa": "None",
+   "baa": "None",
+   "certifications": "",
+   "riskRating": "High"
+  },
+  {
+   "id": "VN-07",
+   "name": "Verity Screening",
+   "type": "Sub-processor",
+   "jurisdiction": "US",
+   "owner": "HR Director",
+   "dpa": "In negotiation",
+   "baa": "Not required",
+   "certifications": "SOC 2 Type 1",
+   "lastAssessed": "2025-12-05",
+   "riskRating": "Medium",
+   "breachNoticeHours": 72,
+   "dpfCertified": true
+  },
+  {
+   "id": "VN-08",
+   "name": "Pulsegauge Analytics",
+   "type": "Processor",
+   "jurisdiction": "US",
+   "owner": "Marketing Lead",
+   "dpa": "None",
+   "baa": "Not required",
+   "certifications": "",
+   "riskRating": "Low"
+  },
+  {
+   "id": "VN-09",
+   "name": "Notifly SMS",
+   "type": "Processor",
+   "jurisdiction": "US",
+   "owner": "Practice Manager",
+   "dpa": "Signed",
+   "dpaDate": "2025-03-01",
+   "baa": "Signed",
+   "certifications": "SOC 2 Type 2",
+   "lastAssessed": "2025-03-01",
+   "riskRating": "Low",
+   "breachNoticeHours": 72,
+   "subprocessorNotice": true
+  },
+  {
+   "id": "VN-10",
+   "name": "Relaywave",
+   "type": "Sub-processor",
+   "jurisdiction": "PH",
+   "owner": "Practice Manager",
+   "dpa": "Signed",
+   "dpaDate": "2025-03-01",
+   "baa": "Not required",
+   "certifications": "ISO 27001",
+   "lastAssessed": "2025-03-01",
+   "riskRating": "Low"
+  },
+  {
+   "id": "VN-11",
+   "name": "Vaultline Backup",
+   "type": "Processor",
+   "jurisdiction": "US",
+   "owner": "IT Manager",
+   "dpa": "Signed",
+   "dpaDate": "2022-01-10",
+   "baa": "None",
+   "certifications": "SOC 2 Type 2",
+   "lastAssessed": "2026-06-15",
+   "riskRating": "Medium",
+   "breachNoticeHours": 72,
+   "subprocessorNotice": true
+  },
+  {
+   "id": "VN-12",
+   "name": "Insurance payers",
+   "type": "Independent controller",
+   "jurisdiction": "US",
+   "owner": "Revenue Cycle Manager",
+   "dpa": "Not required",
+   "baa": "Not required",
+   "notes": "Health plans that receive claims. Each is a covered entity in its own right."
+  },
+  {
+   "id": "VN-13",
+   "name": "Corvid Mail",
+   "type": "Processor",
+   "jurisdiction": "US",
+   "owner": "IT Manager",
+   "dpa": "Signed",
+   "dpaDate": "2024-09-01",
+   "baa": "Signed",
+   "certifications": "ISO 27001; SOC 2 Type 2",
+   "lastAssessed": "2026-01-20",
+   "riskRating": "Low",
+   "breachNoticeHours": 72,
+   "subprocessorNotice": true
+  }
+ ],
+ "systems": [
+  {
+   "id": "SY-01",
+   "name": "Front desk intake",
+   "type": "Source",
+   "jurisdiction": "US",
+   "owner": "Practice Manager",
+   "hosting": "Paper",
+   "description": "Registration forms and check-in at three clinics."
+  },
+  {
+   "id": "SY-02",
+   "name": "Patient portal sign-up",
+   "type": "Source",
+   "jurisdiction": "US",
+   "owner": "Practice Manager",
+   "hosting": "SaaS"
+  },
+  {
+   "id": "SY-03",
+   "name": "Careers page",
+   "type": "Source",
+   "jurisdiction": "US",
+   "owner": "HR Director",
+   "hosting": "SaaS"
+  },
+  {
+   "id": "SY-04",
+   "name": "Public website",
+   "type": "Source",
+   "jurisdiction": "US",
+   "owner": "Marketing Lead",
+   "hosting": "SaaS"
+  },
+  {
+   "id": "SY-05",
+   "name": "EU second-opinion intake",
+   "type": "Source",
+   "jurisdiction": "EU",
+   "owner": "",
+   "hosting": "SaaS",
+   "description": "Referral form used by partner clinics in Ireland and the Netherlands."
+  },
+  {
+   "id": "SY-10",
+   "name": "Practice management system",
+   "type": "Internal system",
+   "jurisdiction": "US",
+   "owner": "Practice Manager",
+   "hosting": "On-prem",
+   "encryptRest": "Yes",
+   "retentionMonths": 84
+  },
+  {
+   "id": "SY-11",
+   "name": "Finance file share",
+   "type": "Data store",
+   "jurisdiction": "US",
+   "owner": "Finance Director",
+   "hosting": "On-prem",
+   "encryptRest": "No",
+   "retentionMonths": 120
+  },
+  {
+   "id": "SY-12",
+   "name": "HR information system",
+   "type": "Internal system",
+   "jurisdiction": "US",
+   "owner": "HR Director",
+   "hosting": "On-prem",
+   "encryptRest": "Unknown",
+   "retentionMonths": 84
+  },
+  {
+   "id": "SY-13",
+   "name": "Data warehouse",
+   "type": "Data store",
+   "jurisdiction": "US",
+   "owner": "",
+   "hosting": "IaaS",
+   "encryptRest": "Yes"
+  },
+  {
+   "id": "SY-20",
+   "name": "EHR platform",
+   "type": "Processor",
+   "vendor": "VN-01",
+   "jurisdiction": "US",
+   "owner": "Medical Director",
+   "hosting": "SaaS",
+   "encryptRest": "Yes",
+   "retentionMonths": 120
+  },
+  {
+   "id": "SY-21",
+   "name": "Claims clearinghouse",
+   "type": "Processor",
+   "vendor": "VN-02",
+   "jurisdiction": "US",
+   "owner": "Revenue Cycle Manager",
+   "hosting": "SaaS",
+   "encryptRest": "Yes",
+   "retentionMonths": 84
+  },
+  {
+   "id": "SY-22",
+   "name": "Card payment gateway",
+   "type": "Processor",
+   "vendor": "VN-03",
+   "jurisdiction": "US",
+   "owner": "Finance Director",
+   "hosting": "SaaS",
+   "encryptRest": "Yes",
+   "retentionMonths": 13
+  },
+  {
+   "id": "SY-23",
+   "name": "Payroll service",
+   "type": "Processor",
+   "vendor": "VN-04",
+   "jurisdiction": "US",
+   "owner": "HR Director",
+   "hosting": "SaaS",
+   "encryptRest": "Yes",
+   "retentionMonths": 84
+  },
+  {
+   "id": "SY-24",
+   "name": "Recruiting platform",
+   "type": "Processor",
+   "vendor": "VN-05",
+   "jurisdiction": "EU",
+   "owner": "HR Director",
+   "hosting": "SaaS",
+   "encryptRest": "Yes",
+   "retentionMonths": 24
+  },
+  {
+   "id": "SY-25",
+   "name": "Web analytics",
+   "type": "Processor",
+   "vendor": "VN-08",
+   "jurisdiction": "US",
+   "owner": "Marketing Lead",
+   "hosting": "SaaS",
+   "encryptRest": "Unknown",
+   "retentionMonths": 26
+  },
+  {
+   "id": "SY-26",
+   "name": "Reminder messaging",
+   "type": "Processor",
+   "vendor": "VN-09",
+   "jurisdiction": "US",
+   "owner": "Practice Manager",
+   "hosting": "SaaS",
+   "encryptRest": "Yes",
+   "retentionMonths": 12
+  },
+  {
+   "id": "SY-27",
+   "name": "Cloud backup vault",
+   "type": "Processor",
+   "vendor": "VN-11",
+   "jurisdiction": "US",
+   "owner": "IT Manager",
+   "hosting": "SaaS",
+   "encryptRest": "Yes",
+   "retentionMonths": 36
+  },
+  {
+   "id": "SY-28",
+   "name": "Email platform",
+   "type": "Processor",
+   "vendor": "VN-13",
+   "jurisdiction": "US",
+   "owner": "IT Manager",
+   "hosting": "SaaS",
+   "encryptRest": "Yes",
+   "retentionMonths": 84
+  },
+  {
+   "id": "SY-30",
+   "name": "Offshore coding team",
+   "type": "Sub-processor",
+   "vendor": "VN-06",
+   "jurisdiction": "IN",
+   "owner": "Revenue Cycle Manager",
+   "hosting": "SaaS",
+   "encryptRest": "Unknown"
+  },
+  {
+   "id": "SY-31",
+   "name": "Background screening",
+   "type": "Sub-processor",
+   "vendor": "VN-07",
+   "jurisdiction": "US",
+   "owner": "HR Director",
+   "hosting": "SaaS",
+   "encryptRest": "Yes",
+   "retentionMonths": 6
+  },
+  {
+   "id": "SY-32",
+   "name": "SMS carrier aggregator",
+   "type": "Sub-processor",
+   "vendor": "VN-10",
+   "jurisdiction": "PH",
+   "owner": "Practice Manager",
+   "hosting": "SaaS",
+   "encryptRest": "Yes",
+   "retentionMonths": 3
+  },
+  {
+   "id": "SY-33",
+   "name": "Payer claim portals",
+   "type": "Third party",
+   "vendor": "VN-12",
+   "jurisdiction": "US",
+   "owner": "Revenue Cycle Manager",
+   "hosting": "SaaS",
+   "encryptRest": "Yes"
+  }
+ ],
+ "flows": [
+  {
+   "id": "FL-001",
+   "from": "SY-01",
+   "to": "SY-10",
+   "categories": [
+    "DC-01",
+    "DC-03"
+   ],
+   "activity": "PA-02",
+   "method": "Manual entry",
+   "frequency": "Real time",
+   "encryptTransit": "N/A",
+   "volume": 2600
+  },
+  {
+   "id": "FL-002",
+   "from": "SY-02",
+   "to": "SY-20",
+   "categories": [
+    "DC-01",
+    "DC-10"
+   ],
+   "activity": "PA-01",
+   "method": "API",
+   "frequency": "Real time",
+   "encryptTransit": "Yes",
+   "volume": 1200
+  },
+  {
+   "id": "FL-003",
+   "from": "SY-10",
+   "to": "SY-20",
+   "categories": [
+    "DC-01",
+    "DC-03"
+   ],
+   "activity": "PA-01",
+   "method": "Integration",
+   "frequency": "Real time",
+   "encryptTransit": "Yes",
+   "volume": 4000
+  },
+  {
+   "id": "FL-004",
+   "from": "SY-20",
+   "to": "SY-21",
+   "categories": [
+    "DC-01",
+    "DC-02",
+    "DC-03"
+   ],
+   "activity": "PA-02",
+   "method": "SFTP",
+   "frequency": "Daily",
+   "encryptTransit": "Yes",
+   "volume": 9000
+  },
+  {
+   "id": "FL-005",
+   "from": "SY-21",
+   "to": "SY-30",
+   "categories": [
+    "DC-01",
+    "DC-02",
+    "DC-03"
+   ],
+   "activity": "PA-02",
+   "purpose": "Medical coding of claims",
+   "method": "Portal upload",
+   "frequency": "Daily",
+   "encryptTransit": "Yes",
+   "volume": 3500
+  },
+  {
+   "id": "FL-006",
+   "from": "SY-21",
+   "to": "SY-33",
+   "categories": [
+    "DC-01",
+    "DC-03"
+   ],
+   "activity": "PA-02",
+   "method": "API",
+   "frequency": "Daily",
+   "encryptTransit": "Yes",
+   "volume": 9000
+  },
+  {
+   "id": "FL-007",
+   "from": "SY-10",
+   "to": "SY-22",
+   "categories": [
+    "DC-04"
+   ],
+   "activity": "PA-03",
+   "method": "API",
+   "frequency": "Real time",
+   "encryptTransit": "Yes",
+   "volume": 1800
+  },
+  {
+   "id": "FL-008",
+   "from": "SY-22",
+   "to": "SY-11",
+   "categories": [
+    "DC-04"
+   ],
+   "activity": "PA-03",
+   "purpose": "Settlement reconciliation",
+   "method": "Email",
+   "frequency": "Daily",
+   "encryptTransit": "No",
+   "volume": 1800,
+   "notes": "Settlement report with full card numbers, emailed to finance."
+  },
+  {
+   "id": "FL-009",
+   "from": "SY-13",
+   "to": "SY-27",
+   "categories": [
+    "DC-01",
+    "DC-02",
+    "DC-05",
+    "DC-06"
+   ],
+   "activity": "PA-08",
+   "method": "Batch file",
+   "frequency": "Daily",
+   "encryptTransit": "Yes"
+  },
+  {
+   "id": "FL-010",
+   "from": "SY-20",
+   "to": "SY-13",
+   "categories": [
+    "DC-01",
+    "DC-02",
+    "DC-11"
+   ],
+   "activity": "PA-01",
+   "purpose": "Quality reporting",
+   "method": "Database link",
+   "frequency": "Daily",
+   "encryptTransit": "Yes"
+  },
+  {
+   "id": "FL-011",
+   "from": "SY-12",
+   "to": "SY-23",
+   "categories": [
+    "DC-05",
+    "DC-06"
+   ],
+   "activity": "PA-04",
+   "method": "Portal upload",
+   "frequency": "Monthly",
+   "encryptTransit": "Yes",
+   "volume": 240
+  },
+  {
+   "id": "FL-012",
+   "from": "SY-12",
+   "to": "SY-28",
+   "categories": [
+    "DC-05"
+   ],
+   "activity": "PA-04",
+   "method": "Email",
+   "frequency": "Ad hoc",
+   "encryptTransit": "Yes"
+  },
+  {
+   "id": "FL-013",
+   "from": "SY-03",
+   "to": "SY-24",
+   "categories": [
+    "DC-07"
+   ],
+   "activity": "PA-05",
+   "method": "Integration",
+   "frequency": "Real time",
+   "encryptTransit": "Yes",
+   "volume": 150
+  },
+  {
+   "id": "FL-014",
+   "from": "SY-24",
+   "to": "SY-31",
+   "categories": [
+    "DC-07"
+   ],
+   "activity": "PA-05",
+   "purpose": "Pre-employment screening",
+   "method": "API",
+   "frequency": "Ad hoc",
+   "encryptTransit": "Yes",
+   "mechanism": "DPF",
+   "volume": 20
+  },
+  {
+   "id": "FL-015",
+   "from": "SY-31",
+   "to": "SY-24",
+   "categories": [
+    "DC-12"
+   ],
+   "activity": "PA-05",
+   "purpose": "Pre-employment screening",
+   "method": "API",
+   "frequency": "Ad hoc",
+   "encryptTransit": "Yes",
+   "volume": 20
+  },
+  {
+   "id": "FL-016",
+   "from": "SY-04",
+   "to": "SY-25",
+   "categories": [
+    "DC-08"
+   ],
+   "activity": "PA-06",
+   "method": "Integration",
+   "frequency": "Real time",
+   "encryptTransit": "Yes",
+   "volume": 40000
+  },
+  {
+   "id": "FL-017",
+   "from": "SY-10",
+   "to": "SY-26",
+   "categories": [
+    "DC-10"
+   ],
+   "activity": "PA-07",
+   "method": "API",
+   "frequency": "Daily",
+   "encryptTransit": "Yes",
+   "volume": 5200
+  },
+  {
+   "id": "FL-018",
+   "from": "SY-26",
+   "to": "SY-32",
+   "categories": [
+    "DC-10"
+   ],
+   "activity": "PA-07",
+   "method": "API",
+   "frequency": "Real time",
+   "encryptTransit": "Yes",
+   "volume": 5200
+  },
+  {
+   "id": "FL-019",
+   "from": "SY-05",
+   "to": "SY-20",
+   "categories": [
+    "DC-01",
+    "DC-02"
+   ],
+   "activity": "PA-09",
+   "method": "Portal upload",
+   "frequency": "Ad hoc",
+   "encryptTransit": "Yes",
+   "mechanism": "None",
+   "volume": 30
+  },
+  {
+   "id": "FL-020",
+   "from": "SY-10",
+   "to": "SY-11",
+   "categories": [
+    "DC-03"
+   ],
+   "activity": "PA-02",
+   "purpose": "Month-end reporting",
+   "method": "Batch file",
+   "frequency": "Monthly",
+   "encryptTransit": "Yes"
+  },
+  {
+   "id": "FL-021",
+   "from": "SY-12",
+   "to": "SY-13",
+   "categories": [
+    "DC-05",
+    "DC-06"
+   ],
+   "activity": "PA-04",
+   "purpose": "Workforce reporting",
+   "method": "Database link",
+   "frequency": "Weekly",
+   "encryptTransit": "Unknown"
+  },
+  {
+   "id": "FL-022",
+   "from": "SY-12",
+   "to": "SY-20",
+   "categories": [
+    "DC-09"
+   ],
+   "method": "Email",
+   "frequency": "Ad hoc",
+   "encryptTransit": "Unknown",
+   "notes": "New starter accounts sent to the EHR vendor's support desk."
+  },
+  {
+   "id": "FL-023",
+   "from": "SY-10",
+   "to": "SY-21",
+   "categories": [
+    "DC-03"
+   ],
+   "activity": "PA-02",
+   "method": "SFTP",
+   "frequency": "Daily",
+   "encryptTransit": "Yes",
+   "status": "Planned",
+   "notes": "Direct claims feed to replace the EHR route."
+  }
+ ],
+ "acceptances": []
+}
