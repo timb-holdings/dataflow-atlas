@@ -18,7 +18,7 @@ Reports export as print-ready HTML (open it and print to PDF), and the registers
 
 ## Build it from source
 
-`index.html` is built from `src/` (45 files, React and TypeScript). With Node 20 or later:
+`index.html` is built from `src/` (49 files, React and TypeScript). With Node 20 or later:
 
 ```sh
 git clone https://github.com/timb-holdings/dataflow-atlas.git && cd dataflow-atlas
