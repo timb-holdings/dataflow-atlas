@@ -3,6 +3,7 @@
 // then sub-processors and third parties, grouped by jurisdiction in the outer
 // columns; flows as lines between boxes, routed through gutters and free channels
 // when they skip a column; folding, tracing, and the focus that lights a lineage.
+import { FitText } from '../kit/FitText';
 import { Fragment, useRef, type ReactNode } from 'react';
 import { useAA, type Any } from './ui';
 
@@ -250,9 +251,9 @@ export function MapSVG({ hostW, hostH, layout }: { hostW: number; hostH: number;
         const gx2 = xs[c] - 12;
         return (
           <g className="grp" key={g.gk}>
-            <text x={xs[c]} y={g.y0 + 11} data-grp={g.gk} tabIndex={print ? undefined : 0} role="button" aria-expanded={!g.shut}
+            <FitText x={xs[c]} y={g.y0 + 11} w={cw[c]} data-grp={g.gk} tabIndex={print ? undefined : 0} role="button" aria-expanded={!g.shut}
               data-tip={A.esc((g.shut ? 'Open ' : 'Fold ') + g.label.toLowerCase())}
-              onClick={e => { e.stopPropagation(); toggle(g); }} onKeyDown={onKey(() => toggle(g))}>{(g.shut ? '▸ ' : '▾ ') + g.label + ' · ' + g.n}</text>
+              onClick={e => { e.stopPropagation(); toggle(g); }} onKeyDown={onKey(() => toggle(g))} text={(g.shut ? '▸ ' : '▾ ') + g.label} tail={' · ' + g.n} />
             <line x1={gx2} y1={g.y0 + 17} x2={gx2} y2={g.y1} /><line x1={gx2} y1={g.y0 + 17} x2={gx2 + 5} y2={g.y0 + 17} /><line x1={gx2} y1={g.y1} x2={gx2 + 5} y2={g.y1} />
           </g>);
       }))}
@@ -290,7 +291,7 @@ export function MapSVG({ hostW, hostH, layout }: { hostW: number; hostH: number;
               onClick={e => { e.stopPropagation(); toggle(g); }} onKeyDown={onKey(() => toggle(g))}>
               <rect className="nb" x={x} y={y} width={w} height={h} /><rect className="nb2" x={x + 3} y={y + 3} width={w} height={h} />
               <rect x={x} y={y} width={4} height={h} className={'tb-' + (wt || 'X')} />
-              <text className="nid" x={x + 12} y={y + 15}>{A.trunc(g.label, 30)}</text><text className="nname" x={x + 12} y={y + 29}>▸ {ms.length} systems</text>
+              <FitText className="nid" x={x + 12} y={y + 15} w={w - 20} text={g.label} /><text className="nname" x={x + 12} y={y + 29}>▸ {ms.length} systems</text>
               <text className="nsub" x={x + 12} y={y + 41}>{nf ? A.plural(nf, 'open finding') : ''}</text>
               {wt ? <text className={'tagP tg-' + wt} x={x + w - 7} y={y + h - 6} textAnchor="end">{wt}</text> : null}
             </g>);
@@ -306,9 +307,9 @@ export function MapSVG({ hostW, hostH, layout }: { hostW: number; hostH: number;
             <rect className="nb" x={x} y={y} width={w} height={h} />
             <rect x={x} y={y} width={4} height={h} className={'tb-' + k} />
             <Glyph type={A.typeOf(o)} x={x + 3} y={y + 5} />
-            <text className="nid" x={x + 34} y={y + 14}>{id + (o.jurisdiction ? ' · ' + o.jurisdiction : '') + ' · ' + A.trunc(String(o.type === 'Internal system' ? 'Internal' : o.type || '').toUpperCase(), 13)}</text>
-            <text className="nname" x={x + 34} y={y + 27}>{A.trunc(o.name, 27)}</text>
-            <text className="nsub" x={x + 34} y={y + 39}>{A.trunc(sub, 24)}</text>
+            <FitText className="nid" x={x + 34} y={y + 14} w={w - 42 - (worst ? 22 : 0)} text={id + (o.jurisdiction ? ' · ' + o.jurisdiction : '') + ' · ' + String(o.type === 'Internal system' ? 'Internal' : o.type || '').toUpperCase()} />
+            <FitText className="nname" x={x + 34} y={y + 27} w={w - 42} text={o.name} />
+            <FitText className="nsub" x={x + 34} y={y + 39} w={w - 42 - (t ? 50 : 0)} text={sub} />
             {t ? <text className={'tagP tg-' + t} x={x + w - 7} y={y + h - 6} textAnchor="end">{t + ' · ' + A.held(id).length}</text> : null}
             {worst ? <text className={'fsev fsev-' + worst} x={x + w - 7} y={y + 14} textAnchor="end">{fs.length}</text> : null}
           </g>);
@@ -322,7 +323,7 @@ export function MapSVG({ hostW, hostH, layout }: { hostW: number; hostH: number;
         <text x={lx + 10} y={ly + 54}>Each line is one flow, arrow toward the receiver. Line weight and colour show the most sensitive data it carries (P1 heaviest, P4 dotted). US›IN marks a transfer between jurisdictions.</text>
         <text x={lx + 10} y={ly + 70}>Bar and tag on a box: most sensitive data held, and how many categories. Number at top right: open findings. Faint line: planned flow. Stacked box: a folded group.</text>
       </g>
-      <text className="figcap" x={W - P - 6} y={H - P - 2} textAnchor="end">FIG. 1.1</text><text className="figcap t" x={W - P - 6} y={H - P - 17} textAnchor="end">{DB.meta.org + ' · data flow map'}</text>
+      <text className="figcap" x={W - P - 6} y={H - P - 2} textAnchor="end">FIG. 1.1</text><FitText className="figcap t" x={W - P - 70} y={H - P - 2} textAnchor="end" w={Math.max(120, lw - 80)} text={DB.meta.org + ' · data flow map'} />
     </svg>);
 }
 

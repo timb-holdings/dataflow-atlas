@@ -1,0 +1,29 @@
+{
+  "schedule": [
+    { "id": "RS-01", "name": "Patient medical records", "categories": ["DC-01", "DC-02"], "retainMonths": 120, "permanent": false, "trigger": "Last activity", "disposition": "Destroy", "method": "Destroy", "citation": "State medical records rule; longer for minors", "owner": "Health information manager", "vital": true, "notes": "Paper charts shredded on site; electronic records purged by the EHR vendor." },
+    { "id": "RS-02", "name": "Claims and billing", "categories": ["DC-03"], "retainMonths": 84, "permanent": false, "trigger": "End of financial year", "disposition": "Destroy", "method": "Purge", "citation": "Payer contracts and tax record-keeping", "owner": "Revenue cycle director", "vital": false, "notes": "" },
+    { "id": "RS-03", "name": "Card transactions", "categories": ["DC-04"], "retainMonths": 13, "permanent": false, "trigger": "Creation", "disposition": "Delete", "method": "Purge", "citation": "PCI DSS 3.2.1: keep only what business needs", "owner": "Finance director", "vital": false, "notes": "" },
+    { "id": "RS-04", "name": "Personnel files", "categories": ["DC-05", "DC-06"], "retainMonths": 84, "permanent": false, "trigger": "End of employment", "disposition": "Destroy", "method": "Destroy", "citation": "Employment and tax record-keeping", "owner": "HR director", "vital": false, "notes": "" },
+    { "id": "RS-05", "name": "Recruitment", "categories": ["DC-07", "DC-12"], "retainMonths": 12, "permanent": false, "trigger": "Creation", "disposition": "Delete", "method": "Clear", "citation": "29 CFR 1602.14: one year from the record or decision", "owner": "HR director", "vital": false, "notes": "" },
+    { "id": "RS-06", "name": "Appointment contacts", "categories": ["DC-10"], "retainMonths": 24, "permanent": false, "trigger": "Last activity", "disposition": "Delete", "method": "", "citation": "", "owner": "", "vital": false, "notes": "" }
+  ],
+  "holds": [
+    { "id": "LH-01", "name": "Former employee wage claim", "opened": "2026-06-01", "released": "", "custodian": "HR director", "counsel": "Outside employment counsel", "categories": ["DC-05", "DC-06"], "systems": ["SY-12", "SY-23"], "notes": "" },
+    { "id": "LH-02", "name": "Payer billing audit", "opened": "2024-08-15", "released": "", "custodian": "", "counsel": "General counsel", "categories": ["DC-03"], "systems": [], "notes": "" },
+    { "id": "LH-03", "name": "Patient complaint review", "opened": "2025-02-01", "released": "2025-10-31", "custodian": "Privacy officer", "counsel": "", "categories": ["DC-01", "DC-02"], "systems": ["SY-20"], "notes": "Released by counsel after the complaint closed." }
+  ],
+  "dispositions": [
+    { "id": "DS-001", "date": "2025-11-20", "name": "Card transaction logs before Nov. 2024", "series": "RS-03", "system": "SY-22", "action": "Delete", "method": "Purge", "records": 41200, "approvedBy": "Finance director", "vendor": "VN-03", "evidence": "Gateway purge report GW-2025-12", "notes": "" },
+    { "id": "DS-002", "date": "2026-01-20", "name": "2024 applicant files", "series": "RS-05", "system": "SY-24", "action": "Delete", "method": "Clear", "records": 380, "approvedBy": "HR director", "vendor": "VN-05", "evidence": "", "notes": "" },
+    { "id": "DS-003", "date": "2026-09-30", "name": "Leavers' personnel files to 2019", "series": "RS-04", "system": "SY-12", "action": "Destroy", "method": "Destroy", "records": 214, "approvedBy": "HR director", "vendor": "", "evidence": "Certificate of destruction CD-4471", "notes": "" },
+    { "id": "DS-004", "date": "2025-11-30", "name": "Claims closed before 2018", "series": "RS-02", "system": "SY-21", "action": "Destroy", "method": "Purge", "records": 9150, "approvedBy": "Revenue cycle director", "vendor": "VN-02", "evidence": "Clearinghouse purge certificate CC-118", "notes": "" }
+  ],
+  "dsars": [
+    { "id": "DSR-001", "name": "CASE-2611-014", "received": "2026-11-03", "regime": "GDPR", "type": "Access", "subject": "Patients", "status": "In progress", "acknowledged": "2026-11-04", "verified": "2026-11-06", "extended": false, "extReason": "", "completed": "", "searched": ["SY-10", "SY-20"], "notes": "Through the EU second-opinion service." },
+    { "id": "DSR-002", "name": "CASE-2611-022", "received": "2026-11-18", "regime": "CCPA/CPRA", "type": "Erasure", "subject": "Employees", "status": "Verifying", "acknowledged": "", "verified": "", "extended": false, "extReason": "", "completed": "", "searched": [], "notes": "Former employee." },
+    { "id": "DSR-003", "name": "CASE-2612-003", "received": "2026-12-02", "regime": "HIPAA", "type": "Access", "subject": "Patients", "status": "Received", "acknowledged": "2026-12-02", "verified": "", "extended": false, "extReason": "", "completed": "", "searched": [], "notes": "" },
+    { "id": "DSR-004", "name": "CASE-2610-031", "received": "2026-10-01", "regime": "CCPA/CPRA", "type": "Opt-out of sale or sharing", "subject": "Website visitors", "status": "Completed", "acknowledged": "2026-10-01", "verified": "", "extended": false, "extReason": "", "completed": "2026-10-30", "searched": ["SY-25"], "notes": "" },
+    { "id": "DSR-005", "name": "CASE-2609-007", "received": "2026-09-10", "regime": "GDPR", "type": "Access", "subject": "Patients", "status": "Completed", "acknowledged": "2026-09-11", "verified": "2026-09-12", "extended": false, "extReason": "", "completed": "2026-10-02", "searched": ["SY-10", "SY-20"], "notes": "" },
+    { "id": "DSR-006", "name": "CASE-2611-009", "received": "2026-11-12", "regime": "UK GDPR", "type": "Rectification", "subject": "Patients", "status": "In progress", "acknowledged": "2026-11-12", "verified": "2026-11-13", "extended": false, "extReason": "", "completed": "", "searched": ["SY-10"], "notes": "" }
+  ]
+}

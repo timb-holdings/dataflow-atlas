@@ -2,6 +2,7 @@
 import type { ReactNode } from 'react';
 import { useRegBits } from './Register';
 import { VendorFile } from './VendorFile';
+import { RopaExtra } from './RecordsSheets';
 import { AccLine, AgreeTag, Bar, Btn, Fig, Go, Kv, Lnk, SevTag, SheetHead, SortTable, Tab, TierChip, TierLabel, Tiles, YnTag, useAA, type Any } from './ui';
 
 const muted = (t: ReactNode) => <span className="mono-muted">{t}</span>;
@@ -74,7 +75,7 @@ export function RopaSheet() {
   const gaps = A.liveFlows().filter((f: Any) => A.personal(A.flowTier(f)) && (!A.effBasis(f) || !A.effPurpose(f) || !f.activity) && A.flowPass(f));
   const m = DB.meta, dp = A.activeFindings().filter((f: Any) => f.code === 'dpia');
   return (
-    <Page n="04" title="Purpose and basis" lede="The record of processing, built from the flows: each activity's data, subjects, recipients, transfers and retention come from the flows linked to it. A flow with no purpose or lawful basis of its own takes the activity's.">
+    <Page n="04" title="Record of processing (RoPA)" lede="The record of processing activities, built from the flows: each activity's data, subjects, recipients, transfers and retention come from the flows linked to it, and its time limits for erasure from the retention schedule where the activity words none. A flow with no purpose or lawful basis of its own takes the activity's. Tables 4.3 and 4.4 check the record against Article 30.">
       <Tiles list={[['Activities', DB.activities.length, false, ''], ['Flows linked', A.liveFlows().filter((f: Any) => A.act(f.activity)).length, false, 'of ' + A.liveFlows().length],
         ['Flows with gaps', gaps.length, gaps.length > 0, 'basis, purpose or activity'], ['DPIAs outstanding', dp.length, dp.length > 0, 'on P1 or P2 activities']]} />
       <div className="fig"><Tab n="4.0" title="Controller" cap="Article 30(1)(a). Set these in Settings." />
@@ -103,6 +104,7 @@ export function RopaSheet() {
           ['p', 'Purpose', '', f => A.effPurpose(f) || '~', f => A.effPurpose(f) ? A.effPurpose(f) : bad('None')],
           ['b', 'Lawful basis', '', f => A.effBasis(f) || '~', f => A.effBasis(f) ? A.effBasis(f) : bad('None')]]}
           rows={gaps} rowAttrs={f => ({ id: f.id })} /></div>
+      <RopaExtra />
     </Page>);
 }
 
@@ -253,11 +255,11 @@ export function FindingsSheet() {
       (!f.id || !k || (k === 'sys' ? A.nodePass(f.id) : k === 'flow' ? A.flowPass(A.anyObj(f.id)) : k === 'vendor' ? A.vendorPass(A.anyObj(f.id)) : !A.filtersOn()));
   });
   const acc = all.filter((f: Any) => f.accLive), lapsed = all.filter((f: Any) => f.acc && !f.accLive);
-  const sheetName: Record<string, string> = { map: '01', register: '02', transfers: '03', ropa: '04', protect: '05', vendors: '06', subjects: '07', settings: 'S', data: 'A' };
+  const sheetName: Record<string, string> = { map: '01', register: '02', transfers: '03', ropa: '04', protect: '05', vendors: '06', subjects: '07', records: '08', dsars: '09', settings: 'S', data: 'A' };
   const live: Record<string, Any> = {}; all.forEach((f: Any) => { live[f.key] = f; });
   const AR = (A.DB.acceptances || []).map((a: Any) => ({ a, f: live[a.key] || null }));
   return (
-    <Page n="08" title="Findings" lede="Every check on the register in one list, ordered by severity. Each finding is worked out from the data on the other sheets; nothing here is entered by hand. Severity follows the tier of the most sensitive data involved. Accept a risk to take it out of the counts until its review date. Track findings elsewhere by their DFA reference, which stays the same across revisions; the F-number is only this revision's running count.">
+    <Page n="10" title="Findings" lede="Every check on the register in one list, ordered by severity. Each finding is worked out from the data on the other sheets; nothing here is entered by hand. Severity follows the tier of the most sensitive data involved. Accept a risk to take it out of the counts until its review date. Track findings elsewhere by their DFA reference, which stays the same across revisions; the F-number is only this revision's running count.">
       <Tiles list={A.SEV.map((s: string) => { const n = open.filter((f: Any) => f.sev === s).length; return [s, n, (s === 'Critical' || s === 'High') && n > 0, 'open']; })
         .concat([['Accepted', acc.length, false, lapsed.length ? lapsed.length + ' lapsed' : 'until review'], ['Total', all.length, false, '']])} />
       {print ? null : <div className="scn">
@@ -265,7 +267,7 @@ export function FindingsSheet() {
         <label>Area <select id="fcat" className="sm" value={st.fcat} onChange={e => { st.fcat = e.target.value; redraw(); }}><option value="">All</option>{A.CATS.map((c: string) => <option key={c} value={c}>{c}</option>)}</select></label>
         <label className="chk"><input type="checkbox" id="facc" checked={!!st.facc} onChange={e => { st.facc = e.target.checked; redraw(); }} /> Include accepted</label>
         <span className="mono-muted">{A.plural(F.length, 'finding')} shown</span></div>}
-      <div className="fig"><Tab n="8.1" title="Findings" />
+      <div className="fig"><Tab n="10.1" title="Findings" />
         <SortTable k="fd" cols={[
           ['n', 'No.', 'nw', f => f.n, f => <><span className="mono-muted">{f.n}</span><div className="mono-muted" data-tip="Stable reference: the same check on the same record keeps it across revisions. Use it in a GRC system.">{f.ref}</div></>],
           ['s', 'Severity', 'nw', f => A.SEV_RANK[f.sev], f => <SevTag s={f.sev} />],
@@ -275,7 +277,7 @@ export function FindingsSheet() {
           ['st', 'Status', 'nw', f => f.accLive ? 2 : f.acc ? 1 : 0, f => f.accLive ? <span className="good">Accepted</span> : f.acc ? bad('Lapsed') : print ? '' : <Btn cls="sm" onClick={() => accept(f.key)}>Accept risk</Btn>],
           ['sh', 'Sheet', 'nw', f => f.sheet, f => f.sheet ? <a className="lnk" href={'#' + f.sheet} onClick={e => { e.preventDefault(); e.stopPropagation(); go(f.sheet); }}>{sheetName[f.sheet] || f.sheet}</a> : '']]}
           rows={F} rowAttrs={f => ({ id: f.id && A.kindOf(f.id) ? f.id : null, cls: f.accLive ? 'off' : '' })} /></div>
-      <div className="fig"><Tab n="8.2" title="Accepted risks" cap="Who accepted what, why, and when it comes back for review. An acceptance whose finding no longer appears can be removed." />
+      <div className="fig"><Tab n="10.2" title="Accepted risks" cap="Who accepted what, why, and when it comes back for review. An acceptance whose finding no longer appears can be removed." />
         <SortTable k="ar" cols={[
           ['e', 'Review by', 'nw', r => r.a.expires || '', r => <span className={r.a.expires && r.a.expires < A.isoToday() ? 'bad' : ''}>{A.fmtD(r.a.expires)}</span>],
           ['s', 'Severity', 'nw', r => A.SEV_RANK[r.a.sev] || 9, r => r.a.sev ? <SevTag s={r.a.sev} /> : ''],

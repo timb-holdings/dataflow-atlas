@@ -60,8 +60,8 @@ export function SettingsSheet() {
     setMsg({ ok: true, t: 'Applied. Save from the bar to keep it.' });
   };
   const defaults = () => { A.THRESHOLDS.forEach((x: Any) => { DB.meta[x[0]] = A.DEF_META[x[0]]; }); DB.meta.tiers = A.clone(A.DEF_TIERS); changed(); };
-  const num = (name: string, v: Any, step = 'any') => <input name={name} type="number" step={step} min="0" defaultValue={v == null ? '' : v} />;
-  const txt = (name: string, v: Any) => <input name={name} type="text" defaultValue={v == null ? '' : v} />;
+  const num = (name: string, v: Any, step = 'any', label?: string) => <input name={name} type="number" step={step} min="0" aria-label={label} defaultValue={v == null ? '' : v} />;
+  const txt = (name: string, v: Any, label?: string) => <input name={name} type="text" aria-label={label} defaultValue={v == null ? '' : v} />;
   const stamp = JSON.stringify(m);
 
   return (
@@ -87,9 +87,9 @@ export function SettingsSheet() {
           <table className="t opol"><thead><tr><th>Tier</th><th>Name</th><th>Weight</th><th>Encryption in transit</th><th>Encryption at rest</th><th>DPA</th><th>Assess every, months</th></tr></thead>
             <tbody>{A.TIER_ORDER.map((t: string) => {
               const T = m.tiers[t];
-              return <tr key={t}><td><TierChip t={t} /> {t}</td><td>{txt('t_' + t + '_name', T.name)}</td><td>{num('t_' + t + '_weight', T.weight)}</td>
-                <td><Sel name={'t_' + t + '_transit'} opts={A.NEED} val={T.transit} /></td><td><Sel name={'t_' + t + '_rest'} opts={A.NEED} val={T.rest} /></td>
-                <td><Sel name={'t_' + t + '_dpa'} opts={['Required', 'Not required']} val={T.dpa} /></td><td>{num('t_' + t + '_assessMonths', T.assessMonths, '1')}</td></tr>;
+              return <tr key={t}><td><TierChip t={t} /> {t}</td><td>{txt('t_' + t + '_name', T.name, 'Tier ' + t + ' name')}</td><td>{num('t_' + t + '_weight', T.weight, 'any', 'Tier ' + t + ' weight')}</td>
+                <td><Sel name={'t_' + t + '_transit'} opts={A.NEED} val={T.transit} label={'Tier ' + t + ' encryption in transit'} /></td><td><Sel name={'t_' + t + '_rest'} opts={A.NEED} val={T.rest} label={'Tier ' + t + ' encryption at rest'} /></td>
+                <td><Sel name={'t_' + t + '_dpa'} opts={['Required', 'Not required']} val={T.dpa} label={'Tier ' + t + ' DPA'} /></td><td>{num('t_' + t + '_assessMonths', T.assessMonths, '1', 'Tier ' + t + ' assess every, months')}</td></tr>;
             })}</tbody></table>
           <p className="rule-note">Classes and the tier each starts in: {A.CLASS_DEF.map((c: Any) => c[0] + ' ' + c[1]).join(' · ')}. A category can override its tier.</p></div>
         <div className="fig"><Tab n="S.3" title="Thresholds" />
@@ -112,7 +112,7 @@ export function SettingsSheet() {
         <div className="fig"><Tab n="S.6" title="Your own values" cap="Every list accepts values of your own. Where a value feeds a check, say which built-in value it behaves like; until you do, the cautious default in brackets applies. Values used only for display (hosting, method, frequency, lawful basis, vendor type, role) need nothing here." />
           {rows.length ? <table className="t units" id="atab"><thead><tr><th>Field</th><th>Your value</th><th className="r">Used on</th><th>Behaves like</th></tr></thead>
             <tbody>{rows.map(r => <tr key={r.f + ':' + r.v} className="arow" data-f={r.f} data-v={r.v}><td>{A.SEM[r.f].label}</td><td><b>{r.v}</b></td><td className="r">{r.n}</td>
-              <td><Sel name="al" className="amap" opts={[['', 'Not set (' + A.SEM[r.f].def + ')']].concat(A.SEM[r.f].list.map((x: string) => [x, x]))} val={r.m} /></td></tr>)}</tbody></table>
+              <td><Sel name="al" className="amap" opts={[['', 'Not set (' + A.SEM[r.f].def + ')']].concat(A.SEM[r.f].list.map((x: string) => [x, x]))} val={r.m} label={A.SEM[r.f].label + ' ' + r.v + ', behaves like'} /></td></tr>)}</tbody></table>
             : <p className="mono-muted">None yet. Type your own value in any form or CSV and it appears here.</p>}</div>
         <div className="ferr" id="serr">{msg ? (msg.ok ? <span className="good">{msg.t}</span> : msg.t) : null}</div>
         <div className="acts"><button className="btn pri" type="submit">Apply settings</button><button className="btn" type="button" id="sdef" onClick={defaults}>Restore default policy and thresholds</button></div>

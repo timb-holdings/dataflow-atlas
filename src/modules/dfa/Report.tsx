@@ -7,15 +7,16 @@ import { Fld, Modal, Sel } from '../app/Forms';
 import { ATLAS_CSS } from './atlas.css.generated';
 import { FindingsSheet, ProtectSheet, RopaSheet, SubjectsSheet, TransfersSheet, VendorsSheet } from './Analysis';
 import { MapSVG } from './MapSheet';
+import { DsarSheet, RecordsSheet } from './RecordsSheets';
 import { REG_TABS, RegTable } from './Register';
 import { VendorFile } from './VendorFile';
 import { SevTag, Tab, Tiles, useAA, type Any, type Ctx } from './ui';
 
 export const REPORT_SECTIONS: [string, string, boolean][] = [
   ['summary', 'Executive summary', true], ['map', 'Fig. 1 Data flow map', true], ['transfers', 'Transfers', true], ['ropa', 'Record of processing', true], ['protect', 'Protection and retention', true],
-  ['vendors', 'Vendors', true], ['subjects', 'Subjects', false], ['findings', 'Findings', true], ['register', 'Register tables', true], ['vfiles', 'Vendor data files', true], ['history', 'Revision history', true]];
+  ['vendors', 'Vendors', true], ['subjects', 'Subjects', false], ['records', 'Retention and disposition', true], ['dsars', 'Data subject requests', true], ['findings', 'Findings', true], ['register', 'Register tables', true], ['vfiles', 'Vendor data files', true], ['history', 'Revision history', true]];
 const SHEETS: Record<string, () => ReactElement> = {
-  transfers: () => <TransfersSheet />, ropa: () => <RopaSheet />, protect: () => <ProtectSheet />, vendors: () => <VendorsSheet />, subjects: () => <SubjectsSheet />, findings: () => <FindingsSheet />
+  transfers: () => <TransfersSheet />, ropa: () => <RopaSheet />, protect: () => <ProtectSheet />, vendors: () => <VendorsSheet />, subjects: () => <SubjectsSheet />, records: () => <RecordsSheet />, dsars: () => <DsarSheet />, findings: () => <FindingsSheet />
 };
 
 function Cover({ opts, scopeText, draft }: { opts: Any; scopeText: string; draft: boolean }) {
@@ -117,7 +118,7 @@ export function ExportDialog({ close, vendor }: { close(): void; vendor?: string
     ['Report', [['pdf', 'Full report: PDF', 'desk'], ['html', 'Full report: print-ready HTML']]],
     ['Vendor data files (for a GRC system)', [['vf-pdf', 'Vendor data file: PDF', 'desk'], ['vf-html', 'Vendor data file: print-ready HTML'], ['vf-fields', 'Vendor data file: field and value CSV'], ['vf-json', 'Vendor data file: JSON'],
       ['vendors', 'Vendor register: one row per vendor, CSV'], ['vendor-flows', 'Vendor flows: one row per vendor and flow, CSV'], ['vendor-findings', 'Vendor findings: CSV'], ['vpack', 'Vendor pack: every vendor file and CSV into a folder', 'desk']]],
-    ['Registers', [['ropa', 'Record of processing: CSV'], ['flows', 'Flows with endpoints, flattened: CSV'], ['findings', 'Findings: CSV'], ['sys', 'Systems: CSV'], ['cat', 'Data categories: CSV'], ['act', 'Processing activities: CSV'], ['vendor', 'Vendors (as entered): CSV'], ['json', 'Whole register: JSON (loads back into the atlas)']]]];
+    ['Registers', [['ropa', 'Record of processing: CSV'], ['schedule', 'Retention schedule: CSV'], ['holds', 'Legal holds: CSV'], ['dispositions', 'Disposition log: CSV'], ['dsars', 'Data subject requests: CSV'], ['flows', 'Flows with endpoints, flattened: CSV'], ['findings', 'Findings: CSV'], ['sys', 'Systems: CSV'], ['cat', 'Data categories: CSV'], ['act', 'Processing activities: CSV'], ['vendor', 'Vendors (as entered): CSV'], ['json', 'Whole register: JSON (loads back into the atlas)']]]];
   const NOTES: Record<string, string> = {
     'vf-fields': 'Three columns of fields and values per vendor (Vendor ID, Vendor, Section, Field, Value): import it into any GRC record, or attach it as evidence. Every vendor gives one long sheet.',
     'vf-json': 'Schema ' + A.VENDOR_FILE_SCHEMA + ': the same content as the report, one object per vendor.', vendors: 'One row per vendor with every field flattened, lists separated by semicolons.',
@@ -150,6 +151,7 @@ export function ExportDialog({ close, vendor }: { close(): void; vendor?: string
       else if (v.fmt === 'flows') out = { name: name + '-flows.csv', text: A.flowsDetailCSV(v.scope === 'filter' ? A.liveFlows().filter(A.flowPass) : null) };
       else if (v.fmt === 'findings') out = { name: name + '-findings.csv', text: A.findingsCSV() };
       else if (v.fmt === 'ropa') out = { name: name + '-record-of-processing.csv', text: A.ropaCSV() };
+      else if (['schedule', 'holds', 'dispositions', 'dsars'].indexOf(v.fmt) >= 0) out = { name: name + '-' + ({ schedule: 'retention-schedule', holds: 'legal-holds', dispositions: 'disposition-log', dsars: 'subject-requests' } as Record<string, string>)[v.fmt] + '.csv', text: A.rxCSV(v.fmt) };
       else if (v.fmt === 'json') out = { name: name + '.json', text: JSON.stringify(A.DB, null, 1) };
       else if (v.fmt === 'vendors') out = { name: name + '-vendors.csv', text: A.vendorsCSV() };
       else if (v.fmt === 'vendor-flows') out = { name: name + '-vendor-flows.csv', text: A.vendorFlowsCSV() };

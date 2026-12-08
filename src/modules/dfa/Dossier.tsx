@@ -1,5 +1,6 @@
 // The Data Flow Atlas's file panel (web/js/04-dossier.js), in React.
 import { Fragment, type ReactNode } from 'react';
+import { RecordsDossier } from './RecordsSheets';
 import { AccLine, AgreeTag, Btn, Go, Kv, Lnk, Pill, Sec, SevTag, TierChip, TierLabel, YnTag, useAA, type Any } from './ui';
 
 export function Dossier() {
@@ -17,6 +18,7 @@ function EmptyDossier() {
       <ol><li><b>Trace</b> on the map follows one data category or one group of data subjects through every system.</li>
         <li><Go view="vendors">Sheet 06</Go> holds a data file for each vendor, ready to export into a GRC system.</li>
         <li><Go view="ropa">Sheet 04</Go> is the record of processing, built from the flows.</li>
+        <li><Go view="records">Sheet 08</Go> holds the retention schedule, legal holds and disposition log; <Go view="dsars">Sheet 09</Go> the data subject requests.</li>
         <li>Use <b>+ Add</b> for systems, flows, categories, activities and vendors, or <b>Import CSV</b>.</li></ol>
       <p className="rule-note">{A.plural(K.F.length, 'open finding') + (K.acc ? ', ' + K.acc + ' accepted' : '') + ' on this register. ' + (A.DB.meta.note || '')}</p>
     </div>);
@@ -149,6 +151,7 @@ export function DossierBody({ id }: { id: string }) {
       <div className="li" key={c.id}><span className="hop">{c.hops}</span> <Lnk id={c.id} /> <span>{A.vendor(c.id).name + ' · ' + (A.vendor(c.id).jurisdiction || '')}</span></div>)}</div>
       <p className="rule-note">Number: vendor hops away. 1 is a direct sub-processor or recipient; 2 or more is a fourth party.</p></Sec>);
   }
+  out.push(<RecordsDossier key="rx" id={id} Head={Head} />);
   const nf = A.findingsFor(id).length;
   if (A.findings().some((f: Any) => f.id === id)) out.push(<Sec key="fd" title="Findings" n={String(nf)}><FindingsBlock id={id} /></Sec>);
   return <div className="dz">{out}</div>;

@@ -50,6 +50,7 @@ export function RecordForm({ kind, id, pre, close }: { kind: string; id: string 
       else if (rec.from === rec.to) errs.push('A flow needs two different systems.');
       if (!rec.categories.length) errs.push('Tick at least one data category.');
     }
+    if (A.rxCheck) errs.push(...A.rxCheck(kind, rec));
     if (errs.length) { setErr(errs.join(' ')); return; }
     rec.id = nid; delete rec.stub;
     if (o) { const i = list.indexOf(A.byId(list, o.id)); list[i] = rec; } else list.push(rec);
